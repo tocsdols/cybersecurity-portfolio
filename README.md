@@ -3,11 +3,11 @@
 
 
 
-Entry-level IT Support and Cybersecurity practitioner with hands-on experience in troubleshooting, system support, networking fundamentals, and basic security operations through labs, certifications, and real-world projects.
+Cybersecurity practitioner and IT Support with hands-on experience in troubleshooting, system support, networking fundamentals, and basic security operations through labs, certifications, and real-world projects.
 
 
 ## Career Objective
-To secure an entry-level IT Support or Cybersecurity role where I can apply my troubleshooting skills, support users effectively, and continue building hands-on experience in real-world environments.
+To secure a Cybersecurity/Networking role where I can apply my troubleshooting skills, support users effectively, and continue building hands-on experience in real-world environments.
 
 ## Skills
 
