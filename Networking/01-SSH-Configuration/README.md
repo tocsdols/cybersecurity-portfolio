@@ -1,0 +1,99 @@
+# Cisco Packet Tracer Lab: Secure Switch Management with SSH
+
+## Overview
+This lab configures a Cisco switch for secure remote administration by replacing Telnet access with SSH. It also enables password encryption in the device configuration.
+
+**Platform:** Cisco Packet Tracer  
+**Device:** Switch S1 and PC1  
+**Status:** Completed and verified in Packet Tracer
+
+## Objectives
+1. Enable password encryption for plaintext passwords in the configuration.
+2. Configure SSH using a domain name and RSA key pair.
+3. Create a local administrator account.
+4. Restrict VTY remote access to SSH.
+5. Verify that Telnet is rejected and SSH succeeds.
+
+## Topology and addressing
+
+| Device | Interface | IP address | Subnet mask |
+|---|---|---|---|
+| S1 | VLAN 1 | 10.10.10.2 | 255.255.255.0 |
+| PC1 | NIC | 10.10.10.10 | 255.255.255.0 |
+
+## Configuration performed
+
+The following commands document the configuration used in the activity. The lab's supplied credentials are intentionally not reproduced here.
+
+### 1. Enable password encryption
+```text
+configure terminal
+service password-encryption
+end
+```
+
+### 2. Configure the SSH domain and generate RSA keys
+```text
+configure terminal
+ip domain-name netacad.pka
+crypto key generate rsa
+```
+
+RSA modulus selected for this Packet Tracer activity: **1024 bits**.
+
+### 3. Create the local administrator
+```text
+username administrator secret <lab-password>
+```
+
+### 4. Restrict VTY access to SSH
+```text
+line vty 0 15
+login local
+transport input ssh
+no password
+end
+```
+
+The Packet Tracer switch accepted the VTY range and commands.
+
+### 5. Verify and save
+```text
+show ip ssh
+show running-config
+copy running-config startup-config
+```
+
+## Verification results
+
+| Test | Result |
+|---|---|
+| Password encryption command accepted | Passed |
+| RSA key generation (1024-bit) | Passed |
+| Local administrator account created | Passed |
+| SSH reported enabled by `show ip ssh` | Passed |
+| Telnet attempt after SSH-only VTY configuration | Connection closed by switch |
+| SSH login using the local administrator | Successful |
+| Privileged EXEC access (`S1#`) | Successful |
+| Running configuration saved to startup configuration | Successful |
+
+## Key learning points
+
+- Telnet sends management traffic without transport encryption and should not be used for secure device administration.
+- SSH provides an encrypted remote management session.
+- `login local` tells the VTY lines to authenticate against the switch's local username database.
+- `transport input ssh` limits inbound VTY management access to SSH.
+- `service password-encryption` obfuscates plaintext passwords in the configuration; Cisco Type 7 is reversible and should not be treated as strong password protection.
+- The 1024-bit RSA key length was used because it was explicitly required by this training activity. It is a legacy lab setting, not a recommended choice for a new production deployment.
+
+## Notes and limitations
+
+This was a simulated Packet Tracer exercise, not a production switch deployment. The results above reflect the tests observed in the lab. No claim is made that this configuration represents a complete production hardening baseline.
+
+## Skills demonstrated
+- Cisco IOS command-line configuration
+- Secure remote device management
+- SSH and RSA key setup
+- Local user authentication
+- VTY line access control
+- Configuration verification and saving
