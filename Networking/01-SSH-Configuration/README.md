@@ -88,10 +88,18 @@ The following evidence was captured during the lab and should accompany this REA
 3. **Configuration verification:** Switch CLI showing SSH enabled, the domain name, local user secret, password-encryption setting and VTY SSH-only configuration.
 4. **Save confirmation:** CLI output showing the startup configuration save completed with `[OK]`.
 
-Suggested image filenames:
-- `screenshots/topology.png`
-- `screenshots/ssh-telnet-verification.png`
-- `screenshots/switch-configuration.png`
+## Screenshots:
+1. `Topology`
+<img width="2048" height="999" alt="image" src="https://github.com/user-attachments/assets/67840e92-066b-4421-b600-24cc50379cf2" />
+
+2. `switch-configuration`
+<img width="1170" height="1186" alt="image" src="https://github.com/user-attachments/assets/a4ad32de-1655-48b2-840f-6cb4d4333ee6" />
+
+3. `ssh-telnet-verification.png`
+<img width="504" height="306" alt="image" src="https://github.com/user-attachments/assets/723a76c8-d93a-498c-8182-a3bf847fd1a9" />
+
+
+
 
 ## Key learning points
 
